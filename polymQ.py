@@ -107,33 +107,76 @@
 #     device.activate()
 
 
-# question 5
-class Device:
-    def __init__(self,name):
-        self.name = name
+# # question 5
+# class Device:
+#     def __init__(self,name):
+#         self.name = name
 
-    def set_volume (self, level):
-        print (f"Device {self.name} volume set to {level}")
+#     def set_volume (self, level):
+#         print (f"Device {self.name} volume set to {level}")
+
+# class SmartSpeaker(Device):
+#     def __init__(self, name):
+#         super().__init__(name)
+
+#     def set_volume (self, level):
+#         print (f"Speaker {self.name} is now at volume {level}/10")
+
+# class SmartTV(Device):
+#     def __init__(self, name):
+#         super().__init__(name)
+    
+#     def set_volume (self, level):
+#         if level > 0:
+#             print (f"TV: {self.name} | volume: {level}")
+#         elif level ==0:
+#             print ("Muted")
+# smtsp = SmartSpeaker("Bose")
+# smtsp.set_volume(9)
+# smtsp.set_volume(3)
+        
+# question 6
+class Device:
+    def __init__(self, name):
+        self.name =name
+    def run_command (self,cmd):
+        print (f"Device {self.name} received command: {cmd}.")
 
 class SmartSpeaker(Device):
     def __init__(self, name):
         super().__init__(name)
-
-    def set_volume (self, level):
-        print (f"Speaker {self.name} is now at volume {level}/10")
-
+    def run_command (self,cmd):
+        print (f"Smart Speaker {self.name} running {cmd}")
 class SmartTV(Device):
     def __init__(self, name):
         super().__init__(name)
+
+    def run_command (self,cmd):
+        print (f"Smart TV {self.name} running {cmd}")
+
+class SmartLamp (Device):
+    def __init__(self, name):
+        super().__init__(name)
+    def run_command (self,cmd):
+        print (f"Smart Lamp {self.name} running {cmd}")
+
+
+class SmartAC (Device):
+    def __init__(self, name):
+        super().__init__(name)
+
+    def run_command (self,cmd):
+        print (f"Smart AC {self.name} running {cmd}")
+
+device_list = [SmartAC("AC"),SmartLamp("Lamp"),SmartSpeaker("Speaker"),SmartTV("TV")]
+
+def send_command (device,cmd):
+    device.run_command(cmd)
+
+for device in device_list:
+    send_command(device,"Start")
     
-    def set_volume (self, level):
-        if level > 0:
-            print (f"TV: {self.name} | volume: {level}")
-        elif level ==0:
-            print ("Muted")
-smtsp = SmartSpeaker("Bose")
-smtsp.set_volume(9)
-smtsp.set_volume(3)
-        
+
+
         
 
