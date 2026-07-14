@@ -41,37 +41,71 @@
 # lmp.deactivate()
 
 
-# question 3
-class Device:
-    def __init__(self,name,is_on):
-        self.name = name
-        self.is_on = is_on
+# # question 3
+# class Device:
+#     def __init__(self,name,is_on):
+#         self.name = name
+#         self.is_on = is_on
 
-    def status(self):
-        if self.is_on:
-            print (f"{self.name}: on")
-        else:
-            print (f"{self.name} off")
+#     def status(self):
+#         if self.is_on:
+#             print (f"{self.name}: on")
+#         else:
+#             print (f"{self.name} off")
+
+# class SmartTV (Device):
+#     def __init__(self, name, is_on,channel):
+#         super().__init__(name, is_on)
+#         self.channel = channel
+#     def status(self):
+#         if self.is_on:
+#             print (f"{self.name}: on, watching channel {self.channel}")
+#         else:
+#             print (f"{self.name}: off")
+# class SmartSpeaker (Device):
+#     def __init__(self, name, is_on,song):
+#         super().__init__(name, is_on)
+#         self.song = song
+#     def status (self):
+#         if self.is_on:
+#             print (f"{self.name}: on, and playing {self.song}")
+#         else:
+#             print (f"{self.name}: off")
+# tv = SmartTV("TV",True,14)
+# tv.status()
+# spk = SmartSpeaker("speaker",False,"kadish")
+# spk.status()
+
+# question 4
+class Device:
+    def __init__(self,name):
+        self.name = name
+    def activate(self):
+        print (f"Activating {self.name} Device")
 
 class SmartTV (Device):
-    def __init__(self, name, is_on,channel):
-        super().__init__(name, is_on)
-        self.channel = channel
-    def status(self):
-        if self.is_on:
-            print (f"{self.name}: on, watching channel {self.channel}")
-        else:
-            print (f"{self.name}: off")
-class SmartSpeaker (Device):
-    def __init__(self, name, is_on,song):
-        super().__init__(name, is_on)
-        self.song = song
-    def status (self):
-        if self.is_on:
-            print (f"{self.name}: on, and playing {self.song}")
-        else:
-            print (f"{self.name}: off")
-tv = SmartTV("TV",True,14)
-tv.status()
-spk = SmartSpeaker("speaker",False,"kadish")
-spk.status()
+    def __init__(self, name):
+        super().__init__(name)
+    def activate(self):
+        print (f"{self.name} is playing on the home screen")
+
+class SmartLamp (Device):
+    def __init__(self, name):
+        super().__init__(name)
+
+    def activate(self):
+        print (f"{self.name} is glowing warmly")
+
+class SmartSpeaker(Device):
+    def __init__(self, name):
+        super().__init__(name)
+    def activate(self):
+        print (f"speaker {self.name} is ready to play music")
+
+device_list = [SmartTV("yaakov"),SmartLamp("Chu"),SmartSpeaker("woho")]
+for device in device_list:
+    device.activate()
+
+
+
+
