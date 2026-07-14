@@ -14,30 +14,64 @@
 #     device.activate()
 
 #question 2
+# class Device:
+#     def __init__ (self, name):
+#         self.name = name
+    
+#     def deactivate(self):
+#         print (f"Device : {self.name} is off")
+
+# class SmartLamp (Device):
+#     def __init__(self, name):
+#         super().__init__(name)
+
+#     def deactivate(self):
+#         print (f"Lamp: {self.name} is dimming and turning off")
+
+# class SmartAC (Device):
+#     def __init__(self, name):
+#         super().__init__(name)
+    
+#     def deactivate(self):
+#         print (f"AC: {self.name} is cooling down and switching off")
+
+# ac = SmartAC("myAc")
+# ac.deactivate()
+# lmp = SmartLamp("smrtlmp")
+# lmp.deactivate()
+
+
+# question 3
 class Device:
-    def __init__ (self, name):
+    def __init__(self,name,is_on):
         self.name = name
-    
-    def deactivate(self):
-        print (f"Device : {self.name} is off")
+        self.is_on = is_on
 
-class SmartLamp (Device):
-    def __init__(self, name):
-        super().__init__(name)
+    def status(self):
+        if self.is_on:
+            print (f"{self.name}: on")
+        else:
+            print (f"{self.name} off")
 
-    def deactivate(self):
-        print (f"Lamp: {self.name} is dimming and turning off")
-
-class SmartAC (Device):
-    def __init__(self, name):
-        super().__init__(name)
-    
-    def deactivate(self):
-        print (f"AC: {self.name} is cooling down and switching off")
-
-ac = SmartAC("myAc")
-ac.deactivate()
-lmp = SmartLamp("smrtlmp")
-lmp.deactivate()
-
-
+class SmartTV (Device):
+    def __init__(self, name, is_on,channel):
+        super().__init__(name, is_on)
+        self.channel = channel
+    def status(self):
+        if self.is_on:
+            print (f"{self.name}: on, watching channel {self.channel}")
+        else:
+            print (f"{self.name}: off")
+class SmartSpeaker (Device):
+    def __init__(self, name, is_on,song):
+        super().__init__(name, is_on)
+        self.song = song
+    def status (self):
+        if self.is_on:
+            print (f"{self.name}: on, and playing {self.song}")
+        else:
+            print (f"{self.name}: off")
+tv = SmartTV("TV",True,14)
+tv.status()
+spk = SmartSpeaker("speaker",False,"kadish")
+spk.status()
