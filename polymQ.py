@@ -1,0 +1,139 @@
+# # question 1
+# class Device:
+#     def __init__(self,name):
+#         self.name = name
+#     def activate (self):
+#         print (f"TV {self.name} is playing the home screen")
+# class SmartTV(Device):
+#     def __init__(self, name):
+#         super().__init__(name)
+#     def activate(self):
+#         print (f"speakr {self.name} is reaady to play music")
+# devices = [Device("T"),SmartTV("TV")]
+# for device in devices:
+#     device.activate()
+
+#question 2
+# class Device:
+#     def __init__ (self, name):
+#         self.name = name
+    
+#     def deactivate(self):
+#         print (f"Device : {self.name} is off")
+
+# class SmartLamp (Device):
+#     def __init__(self, name):
+#         super().__init__(name)
+
+#     def deactivate(self):
+#         print (f"Lamp: {self.name} is dimming and turning off")
+
+# class SmartAC (Device):
+#     def __init__(self, name):
+#         super().__init__(name)
+    
+#     def deactivate(self):
+#         print (f"AC: {self.name} is cooling down and switching off")
+
+# ac = SmartAC("myAc")
+# ac.deactivate()
+# lmp = SmartLamp("smrtlmp")
+# lmp.deactivate()
+
+
+# # question 3
+# class Device:
+#     def __init__(self,name,is_on):
+#         self.name = name
+#         self.is_on = is_on
+
+#     def status(self):
+#         if self.is_on:
+#             print (f"{self.name}: on")
+#         else:
+#             print (f"{self.name} off")
+
+# class SmartTV (Device):
+#     def __init__(self, name, is_on,channel):
+#         super().__init__(name, is_on)
+#         self.channel = channel
+#     def status(self):
+#         if self.is_on:
+#             print (f"{self.name}: on, watching channel {self.channel}")
+#         else:
+#             print (f"{self.name}: off")
+# class SmartSpeaker (Device):
+#     def __init__(self, name, is_on,song):
+#         super().__init__(name, is_on)
+#         self.song = song
+#     def status (self):
+#         if self.is_on:
+#             print (f"{self.name}: on, and playing {self.song}")
+#         else:
+#             print (f"{self.name}: off")
+# tv = SmartTV("TV",True,14)
+# tv.status()
+# spk = SmartSpeaker("speaker",False,"kadish")
+# spk.status()
+
+# # question 4
+# class Device:
+#     def __init__(self,name):
+#         self.name = name
+#     def activate(self):
+#         print (f"Activating {self.name} Device")
+
+# class SmartTV (Device):
+#     def __init__(self, name):
+#         super().__init__(name)
+#     def activate(self):
+#         print (f"{self.name} is playing on the home screen")
+
+# class SmartLamp (Device):
+#     def __init__(self, name):
+#         super().__init__(name)
+
+#     def activate(self):
+#         print (f"{self.name} is glowing warmly")
+
+# class SmartSpeaker(Device):
+#     def __init__(self, name):
+#         super().__init__(name)
+#     def activate(self):
+#         print (f"speaker {self.name} is ready to play music")
+
+# device_list = [SmartTV("yaakov"),SmartLamp("Chu"),SmartSpeaker("woho")]
+# for device in device_list:
+#     device.activate()
+
+
+# question 5
+class Device:
+    def __init__(self,name):
+        self.name = name
+
+    def set_volume (self, level):
+        print (f"Device {self.name} volume set to {level}")
+
+class SmartSpeaker(Device):
+    def __init__(self, name):
+        super().__init__(name)
+
+    def set_volume (self, level):
+        print (f"Speaker {self.name} is now at volume {level}/10")
+
+class SmartTV(Device):
+    def __init__(self, name):
+        super().__init__(name)
+    
+    def set_volume (self, level):
+        if level > 0:
+            print (f"TV: {self.name} | volume: {level}")
+        elif level ==0:
+            print ("Muted")
+smtsp = SmartSpeaker("Bose")
+smtsp.set_volume(9)
+smtsp.set_volume(3)
+        
+        
+
