@@ -177,45 +177,91 @@
 #     send_command(device,"Start")
 
 # question 7
-class Device:
-    def __init__(self,name):
-        self.name = name
-    def run_schedule (self, hour):
-        print (f"{self.name} is idle")
+# class Device:
+#     def __init__(self,name):
+#         self.name = name
+#     def run_schedule (self, hour):
+#         print (f"{self.name} is idle")
 
-class SmartTV(Device):
-    def __init__(self, name):
-        super().__init__(name)
+# class SmartTV(Device):
+#     def __init__(self, name):
+#         super().__init__(name)
 
-    def run_schedule (self, hour):
-        if 20<= hour <= 23:
-            print (f"{self.name} TV turning on")
-        else:
-            print (f"{self.name} TV turning off")
+#     def run_schedule (self, hour):
+#         if 20<= hour <= 23:
+#             print (f"{self.name} TV turning on")
+#         else:
+#             print (f"{self.name} TV turning off")
 
-class SmartAC (Device):
-    def __init__(self, name):
-        super().__init__(name)
+# class SmartAC (Device):
+#     def __init__(self, name):
+#         super().__init__(name)
 
-    def run_schedule (self, hour):
-        if 12 <= hour <= 20:
-            print (f"{self.name} AC turning on")
-        else:
-            print (f"{self.name} AC turning off")
+#     def run_schedule (self, hour):
+#         if 12 <= hour <= 20:
+#             print (f"{self.name} AC turning on")
+#         else:
+#             print (f"{self.name} AC turning off")
 
-class SmartLamp (Device):
-    def __init__(self, name):
-        super().__init__(name)
+# class SmartLamp (Device):
+#     def __init__(self, name):
+#         super().__init__(name)
 
-    def run_schedule (self, hour):
-        if 18 <= hour <= 23:
-            print (f"{self.name} Lamp turning on")
-        else:
-            print (f"{self.name} Lamp turning off")
+#     def run_schedule (self, hour):
+#         if 18 <= hour <= 23:
+#             print (f"{self.name} Lamp turning on")
+#         else:
+#             print (f"{self.name} Lamp turning off")
 
-device_list = [SmartAC("Living Room"),SmartLamp("Bedroom"),SmartTV("Samsung")]
-for device in device_list:
-    device.run_schedule(21)
+# device_list = [SmartAC("Living Room"),SmartLamp("Bedroom"),SmartTV("Samsung")]
+# for device in device_list:
+#     device.run_schedule(21)
 
         
+# question 8 
+class Dedvice:
+    def __init__(self,name):
+        self.name = name
+    def energy_usage (self):
+        return 10
 
+class SmartTV (Dedvice):
+    def __init__(self, name):
+        super().__init__(name)
+
+    def energy_usage (self):
+        return 150
+
+class SmartAC (Dedvice):
+    def __init__(self, name):
+        super().__init__(name)
+
+    def energy_usage (self):
+        return 900
+
+class SmartLamp (Dedvice):
+    def __init__(self, name):
+        super().__init__(name)
+
+    def energy_usage (self):
+        return 8
+
+class SmartSpeaker (Dedvice):
+    def __init__(self, name):
+        super().__init__(name)
+
+    def energy_usage (self):
+        return 30
+
+device_list = [SmartAC("Living Room"),SmartLamp("Bedroom"),SmartTV("Samsung"),SmartSpeaker("Bose")]
+sum_watts = 0
+for device in device_list:
+    sum_watts += device.energy_usage()
+    print (f"{device.__class__.__name__}: {device.energy_usage()}W")
+print (f"Total: {sum_watts}W")
+
+
+
+
+
+    
