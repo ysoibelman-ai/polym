@@ -76,36 +76,64 @@
 # spk = SmartSpeaker("speaker",False,"kadish")
 # spk.status()
 
-# question 4
+# # question 4
+# class Device:
+#     def __init__(self,name):
+#         self.name = name
+#     def activate(self):
+#         print (f"Activating {self.name} Device")
+
+# class SmartTV (Device):
+#     def __init__(self, name):
+#         super().__init__(name)
+#     def activate(self):
+#         print (f"{self.name} is playing on the home screen")
+
+# class SmartLamp (Device):
+#     def __init__(self, name):
+#         super().__init__(name)
+
+#     def activate(self):
+#         print (f"{self.name} is glowing warmly")
+
+# class SmartSpeaker(Device):
+#     def __init__(self, name):
+#         super().__init__(name)
+#     def activate(self):
+#         print (f"speaker {self.name} is ready to play music")
+
+# device_list = [SmartTV("yaakov"),SmartLamp("Chu"),SmartSpeaker("woho")]
+# for device in device_list:
+#     device.activate()
+
+
+# question 5
 class Device:
     def __init__(self,name):
         self.name = name
-    def activate(self):
-        print (f"Activating {self.name} Device")
 
-class SmartTV (Device):
-    def __init__(self, name):
-        super().__init__(name)
-    def activate(self):
-        print (f"{self.name} is playing on the home screen")
-
-class SmartLamp (Device):
-    def __init__(self, name):
-        super().__init__(name)
-
-    def activate(self):
-        print (f"{self.name} is glowing warmly")
+    def set_volume (self, level):
+        print (f"Device {self.name} volume set to {level}")
 
 class SmartSpeaker(Device):
     def __init__(self, name):
         super().__init__(name)
-    def activate(self):
-        print (f"speaker {self.name} is ready to play music")
 
-device_list = [SmartTV("yaakov"),SmartLamp("Chu"),SmartSpeaker("woho")]
-for device in device_list:
-    device.activate()
+    def set_volume (self, level):
+        print (f"Speaker {self.name} is now at volume {level}/10")
 
-
-
+class SmartTV(Device):
+    def __init__(self, name):
+        super().__init__(name)
+    
+    def set_volume (self, level):
+        if level > 0:
+            print (f"TV: {self.name} | volume: {level}")
+        elif level ==0:
+            print ("Muted")
+smtsp = SmartSpeaker("Bose")
+smtsp.set_volume(9)
+smtsp.set_volume(3)
+        
+        
 
