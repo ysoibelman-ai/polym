@@ -218,50 +218,139 @@
 #     device.run_schedule(21)
 
         
-# question 8 
-class Dedvice:
+# # question 8 
+# class Dedvice:
+#     def __init__(self,name):
+#         self.name = name
+#     def energy_usage (self):
+#         return 10
+
+# class SmartTV (Dedvice):
+#     def __init__(self, name):
+#         super().__init__(name)
+
+#     def energy_usage (self):
+#         return 150
+
+# class SmartAC (Dedvice):
+#     def __init__(self, name):
+#         super().__init__(name)
+
+#     def energy_usage (self):
+#         return 900
+
+# class SmartLamp (Dedvice):
+#     def __init__(self, name):
+#         super().__init__(name)
+
+#     def energy_usage (self):
+#         return 8
+
+# class SmartSpeaker (Dedvice):
+#     def __init__(self, name):
+#         super().__init__(name)
+
+#     def energy_usage (self):
+#         return 30
+
+# device_list = [SmartAC("Living Room"),SmartLamp("Bedroom"),SmartTV("Samsung"),SmartSpeaker("Bose")]
+# sum_watts = 0
+# for device in device_list:
+#     sum_watts += device.energy_usage()
+#     print (f"{device.__class__.__name__}: {device.energy_usage()}W")
+# print (f"Total: {sum_watts}W")
+
+# question 9 
+class Device:
     def __init__(self,name):
         self.name = name
-    def energy_usage (self):
-        return 10
+    def activate():
+        pass
+    def deactivate():
+        pass
+    def status():
+        pass
 
-class SmartTV (Dedvice):
+class SmartTV (Device):
     def __init__(self, name):
         super().__init__(name)
 
-    def energy_usage (self):
-        return 150
-
-class SmartAC (Dedvice):
+    def activate(self):
+        print (f"Smart TV {self.name} activated")
+    def deactivate(self):
+        print (f"Smart TV {self.name} de-activated")
+    def status(self):
+        print (f"status report on {self.name} needs updating")
+  
+        
+class SmartAC (Device):
     def __init__(self, name):
         super().__init__(name)
 
-    def energy_usage (self):
-        return 900
+    def activate(self):
+        print (f"Smart AC {self.name} activated")
+    def deactivate(self):
+        print (f"Smart AC {self.name} de-activated")
+    def status(self):
+        print (f"status report on {self.name} needs updating")
+  
 
-class SmartLamp (Dedvice):
+class SmartLamp (Device):
     def __init__(self, name):
         super().__init__(name)
 
-    def energy_usage (self):
-        return 8
 
-class SmartSpeaker (Dedvice):
+    def activate(self):
+        print (f"Smart Lamp {self.name} activated")
+    def deactivate(self):
+        print (f"Smart LAmp {self.name} de-activated")
+    def status(self):
+        print (f"status report on {self.name} needs updating")
+  
+class SmartSpeaker (Device):
     def __init__(self, name):
         super().__init__(name)
 
-    def energy_usage (self):
-        return 30
+    def activate(self):
+        print (f"Smart Speaker {self.name} activated")
+    def deactivate(self):
+        print (f"Smart Speaker {self.name} de-activated")
+    def status(self):
+        print (f"status report on {self.name} needs updating")
+  
 
-device_list = [SmartAC("Living Room"),SmartLamp("Bedroom"),SmartTV("Samsung"),SmartSpeaker("Bose")]
-sum_watts = 0
-for device in device_list:
-    sum_watts += device.energy_usage()
-    print (f"{device.__class__.__name__}: {device.energy_usage()}W")
-print (f"Total: {sum_watts}W")
+class SmartPhone (Device):
+    def __init__(self, name):
+        super().__init__(name)
 
+    def activate(self):
+        print (f"Smart Phone {self.name} activated")
+    def deactivate(self):
+        print (f"Smart Phone {self.name} de-activated")
+    def status(self):
+        print (f"status report on {self.name} needs updating")
+  
+class HomeSystem:
+    device_list = []
 
+    def activate_all (device_list):
+        for device in device_list:
+            device.activate()
+    
+    def deactivate_all (device_list):
+        for device in device_list:
+            device.deactivate()
 
+    def system_report (device_list):
+        for device in device_list:
+            device.status()
 
+d_list = [SmartAC("Living Room"),SmartLamp("Bedroom"),SmartTV("Samsung"),SmartSpeaker("Bose"), SmartPhone("Apple")]
+for device in d_list:
+    HomeSystem.device_list.append(device)
+
+HomeSystem.activate_all(HomeSystem.device_list) 
+HomeSystem.deactivate_all(HomeSystem.device_list)
+HomeSystem.system_report(HomeSystem.device_list)
 
     
